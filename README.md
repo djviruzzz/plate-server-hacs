@@ -15,9 +15,9 @@ The initial form validates the actual HTTPS connection, prevents duplicate serve
 ## Entities
 
 - Server: recognition state, latest admission assessment (binary sensor: on = permitted, off = denied, unknown = no recognition yet), CPU, estimated GPU activity, RAM, disk utilisation/free space, temperature and uptime.
-- Entry and exit: stream availability, latest recognized plate, recognition count today and recognition event. Event attributes contain event ID, observed plate, evaluation result, direction and observation time.
+- Entry and exit: stream availability, latest recognized plate, recognition count today, independent latest admission assessment (binary sensor) and recognition event. Event attributes contain event ID, observed plate, evaluation result, direction and observation time.
 
-Events use a persistent WebSocket; the last admission assessment updates on every fresh observation and snapshots update every few seconds. Two successive permitted observations keep the binary state on; use the recognition event for per-observation notifications. Reconnecting does not replay historical events. A recognized plate is an observation, not proof of identity. Use events for monitoring and notifications, not as the sole authorization for physical access.
+Events use a persistent WebSocket; the last admission assessment updates on every fresh observation and snapshots update every few seconds. Each camera retains its own latest assessment independently; two successive permitted observations keep that camera binary state on; use the recognition event for per-observation notifications. Reconnecting does not replay historical events. A recognized plate is an observation, not proof of identity. Use events for monitoring and notifications, not as the sole authorization for physical access.
 
 ## Updating an existing manual installation
 
