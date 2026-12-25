@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Plate Server",
+        "description": "Enter server hostname or IP, port, read-only API key and SHA-256 TLS certificate fingerprint. Leave fingerprint blank only for a trusted CA certificate.",
+        "data": {
+          "host": "Server address",
+          "token": "API key",
+          "port": "Port",
+          "fingerprint": "TLS certificate SHA-256"
+        }
+      },
+      "reconfigure": {
+        "title": "Plate Server",
+        "description": "Enter server hostname or IP, port, read-only API key and SHA-256 TLS certificate fingerprint. Leave fingerprint blank only for a trusted CA certificate.",
+        "data": {
+          "host": "Server address",
+          "token": "API key",
+          "port": "Port",
+          "fingerprint": "TLS certificate SHA-256"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Plate Server",
+        "description": "Enter server hostname or IP, port, read-only API key and SHA-256 TLS certificate fingerprint. Leave fingerprint blank only for a trusted CA certificate.",
+        "data": {
+          "host": "Server address",
+          "token": "API key",
+          "port": "Port",
+          "fingerprint": "TLS certificate SHA-256"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect",
+      "invalid_auth": "Invalid API key",
+      "invalid_input": "Check the address, port and key",
+      "invalid_fingerprint": "Certificate fingerprint does not match"
+    },
+    "abort": {
+      "already_configured": "Server is already configured",
+      "wrong_server": "A different server was detected",
+      "reconfigure_successful": "Connection updated",
+      "reauth_successful": "Authentication updated"
+    }
+  }
+}
