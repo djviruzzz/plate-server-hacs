@@ -11,16 +11,16 @@ class Status(Base,BinarySensorEntity):
 
 class AdmissionPermitted(Base,BinarySensorEntity):
     """Last observed registry assessment, not an access command."""
-    def __init__(self,c):
-        super().__init__(c,'last_admission_permitted','\u0414\u043e\u043f\u0443\u0441\u043a \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d')
+    def __init__(self,c,camera=None):
+        super().__init__(c,'last_admission_permitted','\u0414\u043e\u043f\u0443\u0441\u043a \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d',camera)
     @property
     def is_on(self):
-        e=last_admission(self.coordinator.data)
-        return bool(e['permitted']) if e is not None else None
+        e=last_admission(self.coordinator.data,self.camera)
+        return e['permitted'] if e is not None and isinstance(e.get('permitted'),bool) else None
     @property
     def extra_state_attributes(self):
-        e=last_admission(self.coordinator.data)
+        e=last_admission(self.coordinator.data,self.camera)
         return {'event_id':e['id'],'camera':e['camera'],'observed_at':e['at']} if e else {}
 
 async def async_setup_entry(hass,entry,add):
-    c=hass.data[DOMAIN][entry.entry_id];add([Status(c),AdmissionPermitted(c),*(Status(c,i) for i in CAMERAS)])
+    c=hass.data[DOMAIN][entry.entry_id];add([Status(c),AdmissionPermitted(c),*(Status(c,i) for i in CAMERAS),*(AdmissionPermitted(c,i) for i in CAMERAS)])

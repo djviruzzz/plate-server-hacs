@@ -1,5 +1,9 @@
 """Pure helpers for the last observed admission assessment."""
-def last_admission(data):
+def last_admission(data, camera=None):
+    if camera is not None:
+        lane = data.get('cameras', {}).get(str(camera), {})
+        event = lane.get('latest')
+        return event if isinstance(event, dict) else None
     latest = [lane.get("latest") for lane in data.get("cameras", {}).values()]
     return max((e for e in latest if isinstance(e, dict)), key=lambda e: e["id"], default=None)
 
